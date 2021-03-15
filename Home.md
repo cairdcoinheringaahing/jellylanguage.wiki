@@ -165,7 +165,7 @@ The following quicks have been added:
 |:------:|:-----------:|:------:|:----------------------:|
 |  `(`   | First first integer that satisfies a condition | `<link>(` | `<link>1#` |
 |  `Ɓ`   | Bind; Takes a nilad (default: 3) and groups that many links. Returns the result of applying the arguments to each quick | `<links...><nilad>Ɓ` or `<link><link><link>Ɓ` | N/A |
-|  `Ƙ`   | Keep-like. Remove elements not equal to the right argument under link | `<link>Ƙ` | `<link>⁼¥Ƈ` |
+|  `Ƙ`   | Keep-like. Keep elements equal to the right argument under link | `<link>Ƙ` | `<link>⁼¥Ƈ` |
 |  `ɱ`   | Quickmap. Map the previous 2 links over the left argument | `<link><link>ɱ` | `<link><link>$€` |
 |  `ɲ`   | All neighbours? Maps link over overlapping pairs, then checks if all results are true | `<link>ɲ` | `<link>ƝẠ$` |
 |  `ƥ`   | Filter (alias for `Ðḟ`). Discard all items that satisfy a condition | `<condition>ƥ` | `<condition>Ðḟ` |
