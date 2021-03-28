@@ -60,6 +60,10 @@ The following atoms have been changed in the following ways:
 - `{` and `}` now mimic the behaviour of ``<dyad>`{`` and ``<dyad>`}`` when applied to a dyad
 - `«` has been added as a string terminator. It acts with the same behaviour as `“...»Ḳ¤`
 
+In addition:
+
+- The typing has been transferred to symbolic integers, similar to [M](https://github.com/DennisMitchell/m), meaning that division now uses exact fractions, as do other math-based atoms (note: this is still in flux, feel free to raise any issues about this)
+
 ---
 
 ## New features
