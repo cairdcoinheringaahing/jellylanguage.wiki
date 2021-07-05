@@ -60,7 +60,7 @@ The following atoms have been changed in the following ways:
 - If both arguments are flat lists (have a depth of 1), `ċ`, `ė` and `i` map over their right argument (replacing `ċⱮ`, `ėⱮ` and `iⱮ` in these cases)
 - If both arguments are flat lists (have a depth of 1), `e` maps over it's left argument (replacing `e€` in this case)
 - `{` and `}` now mimic the behaviour of ``<dyad>`{`` and ``<dyad>`}`` when applied to a dyad
-- `«` has been added as a string terminator. It acts with the same behaviour as `“...»Ḳ¤`
+- `«` has been added as a string terminator. It decompresses the string as `“...»`, then splits on whitespace (Python's `.split()` method)
 
 In addition:
 
