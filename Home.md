@@ -13,6 +13,8 @@ The changes mainly come from the following sources:
 - Various discussion with Jelly users
 - Noticing behaviour where a specific atom leaves an integer argument unchanged, no matter the context, when casting to range or digits would provide more helpful behaviour
 
+Due to these changes, programs in this fork are not always backwards-compatible with Jelly programs
+
 ## Changes
 
 The vast majority of changes involve the behaviour of certain atoms when passed integers as arguments when expecting lists.
