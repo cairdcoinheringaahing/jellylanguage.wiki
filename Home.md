@@ -57,10 +57,21 @@ The following atoms have been changed in the following ways:
 
 - `Ḍ` casts it's left argument to a range
 - `‘` and `’` now increment and decrement characters as well
-- If both arguments are flat lists (have a depth of 1), `ċ`, `ė` and `i` map over their right argument (replacing `ċⱮ`, `ėⱮ` and `iⱮ` in these cases)
+- If both arguments are flat lists (have a depth of 1), `ċ`, `ẹ` and `i` map over their right argument (replacing `ċⱮ`, `ẹⱮ` and `iⱮ` in these cases)
 - If both arguments are flat lists (have a depth of 1), `e` maps over it's left argument (replacing `e€` in this case)
-- `{` and `}` now mimic the behaviour of ``<dyad>`{`` and ``<dyad>`}`` when applied to a dyad
 - `«` has been added as a string terminator. It decompresses the string as `“...»`, then splits on whitespace (Python's `.split()` method)
+- `Ɠ` and `ɠ` now return `[]` when the input is empty, and `#`, `¡` and `Ð¡` will use `1`, `0` and `0` respectively if empty input is read
+
+The following quicks have been changed in the following ways:
+
+- `{` and `}` now mimic the behaviour of ``<dyad>`{`` and ``<dyad>`}`` when applied to a dyad
+- `"` can now take a nilad `<link><nilad>"` which specifies the depth(s) to vectorise to. Additionally, `<monad>"` is equivalent to `,<monad>¥"`
+- `<dyad>'` now flattens the table produced
+- When reducing (any of `/`, `\\`, `Ð/`, `Ð\\`, `ƒ`, `Ðƒ`, `ȥ`, `Ðȥ`) by a monad `<monad>`, it is equivalent to reducing by `,<monad>¥`
+- `?` will read the last input as the conditional if provided fewer than 3 links
+- `` ` `` no longer errors when applied to a monad
+- `Þ` and `ÐÞ` can now take a nilad `<link><nilad>Þ`, which will split the left argument into chunks of size `<nilad>`, sort the chunks according to `<link>`, then flatten
+- Bug fix to `Ð€` and `Ɱ` that prevented them from running on monads
 
 In addition:
 
@@ -84,18 +95,36 @@ The following atoms have been added:
 
 | Symbol | Function |
 |:------:|:--------:|
+|  `h`   | LCM; Alias for `æl` |
 |  `u`   | Unify; Concatenate **y** to each element of **x** |
 |  `ḳ`   | Keep; Mask; Keep elements of **y** where the corresponding element of **x** is truthy |
 |  `ẓ`   | Zip-filler; Zip **x** with filler **y**, then transpose |
+|  `ġ`   | Glue; Concatenate **y** to **x** |
+|  `ẏ`   | Translate-flat; Split **x** into adjacent pairs, then for each pair **[a, b]**, replace **a** with **b** in **y**. Works sequentially |
 
 #### `Ø` atoms (assorted nilads)
 
 | Symbol | Function |
 |:------:|:--------:|
+|  `Øı`  | `[1,ı,-1,-ı]` |
+|  `Ø¹`  | `[1,0]` |
+|  `Ø²`  | `[2,0]` |
+|  `Ø⁹`  | `256` |
+|  `Ø⁻`  | `[-1,0,1]` |
+|  `Ø,`  | `[0,2]` |
+|  `ØI`  | `[[1,0],[0,1]]` |
+|  `ØM`  | `[31,28,31,30,31,30,31,31,30,31,30,31]` |
+|  `ØT`  | `[hh, mm, ss]` |
+|  `ØṬ`  | `[yyyy, mm, dd, hh, mm, ss]` |
 |  `ØX`  | `[[0,1],[1,0],[0,-1],[-1,0]]` |
-|  `Øx`  | `[[0,1],[1,0]]` |
-|  `Ø¹`  | `[-1,0,1]` |
 |  `Øḅ`  | `"()[]{}<>"` |
+|  `Øm`  | `[[1,1,1],[1,0,1],[1,1,1]]` |
+|  `Øṃ`  | `[[1,1,1],[1,1,1],[1,1,1]]` |
+|  `Øn`  | `[[0,1,0],[1,0,1],[0,1,0]]` |
+|  `Øṇ`  | `[[0,1,0],[1,1,1],[0,1,0]]` |
+|  `Øṛ`  | `[0, π/4, π/2, 3π/4]` |
+|  `Øṙ`  | `[0, 90, 180, 270]` |
+|  `Øx`  | `[[0,1],[1,0]]` |
 |  `ØȦ`  | `"BCDEFGHIJKLMNOPQRSTUVWXYZA"` |
 |  `Øȧ`  | `"bcdefghijklmnopqrstuvwxyza"` |
 |  `ØḊ`  | `"1234567890"` |
@@ -108,26 +137,29 @@ The last 5 are primarily for use with the zero-indexed `ṃ` atom, to avoid `ṙ
 
 | Symbol | Function |
 |:------:|:--------:|
+|  `Æṇ`  | Euclidean norm |
+|  `Æċ`  | **z**'th Catalan number for each **x** in **z** (casts to range by default) |
 |  `Æḋ`  | Count prime factors, including multiplicity |
 |  `ÆĖ`  | [Inverse of `ÆF`](https://github.com/DennisMitchell/jellylanguage/pull/90) |
-|  `Æċ`  | **x**'th Catalan number for each **x** in **z** (casts to range by default) |
-|  `Æḟ`  | **x**'th Fibonacci number for each **x** in **z** (casts to range by default) |
-|  `Æŀ`  | **x**'th Lucas number for each **x** in **z** (casts to range by default) |
-|  `Æṅ`  | **x**'th prime number for each **x** in **z** (casts to range by default) |
-|  `Æṇ`  | Euclidean norm |
+|  `Æḟ`  | **z**'th Fibonacci number for each **x** in **z** (casts to range by default) |
+|  `Æŀ`  | **z**'th Lucas number for each **x** in **z** (casts to range by default) |
+|  `Æṅ`  | **z**'th prime number for each **x** in **z** (casts to range by default) |
+|  `ÆṘ`  | Convert **z** from symbolic to floating point
 
 #### `æ` atoms (arithmetic dyads)
 
 | Symbol | Function |
 |:------:|:--------:|
 |  `æd`  | Euclidean distance between two lists of coordinates |
-|  `æĖ`  | Dyadic version of `ÆĖ`, equivalent to `żÆĖ` |
+|  `æĖ`  | Dyadic version of `ÆĖ`, equivalent to `żÆĖ¥` |
 |  `æH`  | Bitshift right, no flooring |
+|  `æṘ`  | Convert **x** from symbolic to floating point representation with **y** places of precision |
 
 #### `Œ` atoms (other monads)
 
 | Symbol | Function |
 |:------:|:--------:|
+|  `Œ½`  | Format as a potentially jagged square matrix |
 |  `Œ1`  | First element. Does not modify the argument |
 |  `Œ0`  | Last element. Does not modify the argument |
 |  `Œ¡`  | All partitions of all permutations |
@@ -140,15 +172,19 @@ The last 5 are primarily for use with the zero-indexed `ṃ` atom, to avoid `ṙ
 |  `Œɗ`  | Antidiagonals. Main antidiagonal in the middle |
 |  `Œe`  | Elements at even indices |
 |  `Œġ`  | Group consecutive elements |
+|  `ŒI`  | Identity matrix **z × z** 
 |  `ŒḲ`  | Split on runs of spaces |
 |  `ŒṄ`  | Print as Python `repr`, returns argument |
+|  `ŒO`  | Ones; Return the index of each **n** **n** times |
 |  `Œo`  | Elements at odd indices |
 |  `ŒƤ`  | Index in printable ASCII or 0 |
 |  `Œq`  | Keep elements whose elements are unique |
 |  `ŒṚ`  | Reverse elements at odd indices |
+|  `Œṭ`  | Datetime format. Retrieve `[year, month, day, hour, minute, second]`, selecting based on a bitmask |
 |  `ŒU`  | Reverse elements at even indices |
 |  `Œv`  | Extract and evaluate digits |
 |  `ŒW`  | Extract and group words |
+|  `ŒẈ`  | Python's `.split()` method |
 |  `ŒỴ`  | Split on runs of newlines |
 |  `ŒZ`  | Rotate matrix clockwise |
 |  `ŒŻ`  | Rotate matrix counterclockwise |
@@ -157,11 +193,16 @@ The last 5 are primarily for use with the zero-indexed `ṃ` atom, to avoid `ṙ
 
 | Symbol | Function |
 |:------:|:--------:|
+|  `œ½`  | Format **x** as a square matrix, padding the final row with **y** |
 |  `œ¡`  | All permutations of **x** of lengths 1, 2, 3, ..., **y** |
 |  `œC`  | Combinations of **x** without replacement of lengths 1, 2, ..., **y** |
 |  `œĊ`  | Combinations of **x** with replacement of lengths 1, 2, ..., **y** |
 |  `œj`  | Surround **x** with **y** |
+|  `œn`  | Given a matrix **y** and an index **x**, return the von Neuman neighbourhood of the element specified by **x** |
+|  `œṇ`  | Given a matrix **y** and an index **x**, return the von Neuman neighbourhood of the element specified by **x**, including **x** |
 |  `œṢ`  | Split **x** at runs of **y** |
+|  `œẈ`  | Python's `x.split(y)` method |
+|  `œẏ`  | Repeatedly apply `ẏ` until a fixed point |
 
 ### Quicks
 
@@ -169,7 +210,6 @@ The following quicks have been added:
 
 | Symbol | Description | Syntax | Replaces (if relevant) |
 |:------:|:-----------:|:------:|:----------------------:|
-|  `(`   | First first integer that satisfies a condition | `<link>(` | `<link>1#` |
 |  `Ɓ`   | Bind; Takes a nilad (default: 3) and groups that many links. Returns the result of applying the arguments to each quick | `<links...><nilad>Ɓ` or `<link><link><link>Ɓ` | N/A |
 |  `Ƙ`   | Keep-like. Keep elements equal to the right argument under link | `<link>Ƙ` | `<link>⁼¥Ƈ` |
 |  `ɱ`   | Quickmap. Map the previous 2 links over the left argument | `<link><link>ɱ` | `<link><link>$€` |
@@ -198,3 +238,16 @@ The following quicks have been added:
 |  `ÐṖ`  | Map link over partitions of left argument | `<link>ÐṖ` | `ŒṖ<link>€` |
 |  `ÐW`  | Like `¿`. Returns the number of intermediate results, not counting the initial result | `<body><condition>ÐW` | `<body><condition>Ð¿L’` |
 |  `Ðȥ`  | Cumulative reduce by rows or n-wise overlapping reduce by rows | `<dyad>Ðȥ` or `<dyad><nilad>Ðȥ` | `<dyad>\€` or `<dyad><nilad>\€` |
+
+## Syntax
+
+| Symbol | Description |
+|:------:|:-----------:|
+|  `(`   | Equivalent to `µƇ`. Filters the argument by the chain to the left. Similarly to `)`, the chain following `(` retains the same left argument as the chain popped by `(`|
+
+---
+
+## Possible additions
+
+- Turn the register into a stack
+- Infinite lists
