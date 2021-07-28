@@ -231,7 +231,7 @@ The following quicks have been added:
 |  `Ðġ`  | Apply link, group by indices, mold like argument | `<link>Ðġ` | `<link>ĠṁƊ` |
 |  `Ðɠ`  | Group argument by result of link | `<link>Ðɠ` | `<link>ĠịƊ` |
 |  `ÐƘ`  | Keep-unlike. Remove elements equal to the right argument under link | `<link>ÐƘ` | `<link>⁻¥Ƈ` or `<link>⁼¥Ðḟ` |
-|  `Ðṁ`  | Map link over argument, then mold like argument | `<link>Ðṁ` | <link>€ṁ$` |
+|  `Ðṁ`  | Map link over argument, then mold like argument | `<link>Ðṁ` | `<link>€ṁ$` |
 |  `ÐƬ`  | Count the number of changes until reaching a fixed point | `<link>ÐƬ` | `<link>ƬL’` |
 |  `Ð!`  | Map link over permutations of left argument | `<link>Ð!` | `Œ!<link>€` |
 |  `ÐP`  | Map link over powerset of left argument | `<link>ÐP` | `ŒP<link>€` |
