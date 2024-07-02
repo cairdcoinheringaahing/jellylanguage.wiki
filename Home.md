@@ -45,7 +45,7 @@ The following atoms have been changed to automatically cast their left argument 
 - `ÆḊ`: Norm; Return the norm of the digits of `z`
 - `Œg`: Group runs of equal digits
 
-The following atom casts it's right argument to digits:
+The following atom casts its right argument to digits:
 
 - `ị`: At-index; Return the element of `y` at index `x`
 
@@ -55,10 +55,10 @@ The following atom casts both arguments to digits:
 
 The following atoms have been changed in the following ways:
 
-- `Ḍ` casts it's left argument to a range
+- `Ḍ` casts its left argument to a range
 - `‘` and `’` now increment and decrement characters as well
 - If both arguments are flat lists (have a depth of 1), `ċ`, `ẹ` and `i` map over their right argument (replacing `ċⱮ`, `ẹⱮ` and `iⱮ` in these cases)
-- If both arguments are flat lists (have a depth of 1), `e` maps over it's left argument (replacing `e€` in this case)
+- If both arguments are flat lists (have a depth of 1), `e` maps over its left argument (replacing `e€` in this case)
 - `«` has been added as a string terminator. It decompresses the string as `“...»`, then splits on whitespace (Python's `.split()` method)
 - `Ɠ` and `ɠ` now return `[]` when the input is empty, and `#`, `¡` and `Ð¡` will use `1`, `0` and `0` respectively if empty input is read
 
