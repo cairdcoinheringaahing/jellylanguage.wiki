@@ -251,3 +251,5 @@ The following quicks have been added:
 
 - Turn the register into a stack
 - Infinite lists
+- Over quick (`dmQ -> d(m(x), m(y))`)
+- Compressed string that allows for inserting left/right argument
